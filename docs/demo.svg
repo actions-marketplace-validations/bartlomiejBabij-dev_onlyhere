@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 850 494" role="img">
+<title>onlyhere finds the two reasons why a test only passes on this machine</title>
+<style>
+text { font: 14px ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace;
+       fill: #c9d1d9; white-space: pre }
+.title { font-size: 12px; fill: #8b949e; text-anchor: middle }
+.s1 { font-weight: 700; fill: #f0f6fc } .s2 { fill: #8b949e } .s31 { fill: #ff7b72 }
+.s32 { fill: #3fb950 } .s33 { fill: #d29922 } .s36 { fill: #39c5cf }
+.line { animation: show .01s both }
+.typing { transform: translateX(var(--width)); animation: type 1.4s steps(var(--keys)) .5s both }
+@keyframes show { from { opacity: 0 } }
+@keyframes type { from { transform: none } }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important } }
+</style>
+<rect width="850" height="494" rx="10" fill="#0d1117"/>
+<circle cx="22" cy="20" r="6" fill="#30363d"/>
+<circle cx="42" cy="20" r="6" fill="#30363d"/>
+<circle cx="62" cy="20" r="6" fill="#30363d"/>
+<text x="425" y="24" class="title">~/code/weather</text>
+<text x="22.0" y="72" class="s32" textLength="8.4" lengthAdjust="spacingAndGlyphs">$</text>
+<text x="38.8" y="72" class="s1" textLength="302.4" lengthAdjust="spacingAndGlyphs">onlyhere -- python3 test_forecast.py</text>
+<rect class="typing" style="--width: 302px; --keys: 36" x="38.8" y="57" width="302" height="20" fill="#0d1117"/>
+<g class="line" style="animation-delay: 2.50s"><text x="38.8" y="92" class="s32 s1" textLength="8.4" lengthAdjust="spacingAndGlyphs">✓</text><text x="55.6" y="92" class="" textLength="33.6" lengthAdjust="spacingAndGlyphs">here</text><text x="551.2" y="92" class="s32" textLength="50.4" lengthAdjust="spacingAndGlyphs">passes</text><text x="660.4" y="92" class="s2" textLength="42.0" lengthAdjust="spacingAndGlyphs">0.03s</text></g>
+<g class="line" style="animation-delay: 3.40s"><text x="38.8" y="112" class="s31 s1" textLength="8.4" lengthAdjust="spacingAndGlyphs">✗</text><text x="55.6" y="112" class="" textLength="92.4" lengthAdjust="spacingAndGlyphs">fresh clone</text><text x="551.2" y="112" class="s31" textLength="50.4" lengthAdjust="spacingAndGlyphs">exit 1</text><text x="660.4" y="112" class="s2" textLength="42.0" lengthAdjust="spacingAndGlyphs">0.03s</text></g>
+<g class="line" style="animation-delay: 3.44s"><text x="72.4" y="132" class="s2" textLength="420.0" lengthAdjust="spacingAndGlyphs">ModuleNotFoundError: No module named &#x27;weather.lib&#x27;</text></g>
+<g class="line" style="animation-delay: 4.34s"><text x="38.8" y="152" class="s31 s1" textLength="8.4" lengthAdjust="spacingAndGlyphs">✗</text><text x="55.6" y="152" class="" textLength="117.6" lengthAdjust="spacingAndGlyphs">+ weather/lib/</text><text x="551.2" y="152" class="s31" textLength="50.4" lengthAdjust="spacingAndGlyphs">exit 1</text><text x="660.4" y="152" class="s2" textLength="42.0" lengthAdjust="spacingAndGlyphs">0.03s</text></g>
+<g class="line" style="animation-delay: 4.38s"><text x="72.4" y="172" class="s2" textLength="226.8" lengthAdjust="spacingAndGlyphs">KeyError: &#x27;WEATHER_API_KEY&#x27;</text></g>
+<g class="line" style="animation-delay: 5.28s"><text x="38.8" y="192" class="s32 s1" textLength="8.4" lengthAdjust="spacingAndGlyphs">✓</text><text x="55.6" y="192" class="" textLength="226.8" lengthAdjust="spacingAndGlyphs">+ WEATHER_API_KEY from .env</text><text x="551.2" y="192" class="s32" textLength="50.4" lengthAdjust="spacingAndGlyphs">passes</text><text x="660.4" y="192" class="s2" textLength="42.0" lengthAdjust="spacingAndGlyphs">0.03s</text></g>
+<g class="line" style="animation-delay: 6.18s"><text x="38.8" y="212" class="s32 s1" textLength="8.4" lengthAdjust="spacingAndGlyphs">✓</text><text x="55.6" y="212" class="" textLength="218.4" lengthAdjust="spacingAndGlyphs">checked that it needs both</text><text x="551.2" y="212" class="s32" textLength="42.0" lengthAdjust="spacingAndGlyphs">1 run</text><text x="660.4" y="212" class="s2" textLength="42.0" lengthAdjust="spacingAndGlyphs">0.05s</text></g>
+<g class="line" style="animation-delay: 6.82s"><text x="22.0" y="252" class="" textLength="562.8" lengthAdjust="spacingAndGlyphs">It only works here because of 2 things a fresh clone does not have:</text></g>
+<g class="line" style="animation-delay: 6.90s"><text x="38.8" y="292" class="" textLength="16.8" lengthAdjust="spacingAndGlyphs">1.</text><text x="64.0" y="292" class="s1" textLength="100.8" lengthAdjust="spacingAndGlyphs">weather/lib/</text></g>
+<g class="line" style="animation-delay: 6.94s"><text x="64.0" y="312" class="" textLength="562.8" lengthAdjust="spacingAndGlyphs">ignored by .gitignore:2 (lib/), which probably means something else</text></g>
+<g class="line" style="animation-delay: 6.98s"><text x="64.0" y="332" class="s36" textLength="25.2" lengthAdjust="spacingAndGlyphs">fix</text><text x="106.0" y="332" class="" textLength="680.4" lengthAdjust="spacingAndGlyphs">change lib/ to /lib/ in .gitignore:2, so it only matches at the top, then git add</text></g>
+<g class="line" style="animation-delay: 7.02s"><text x="106.0" y="352" class="" textLength="100.8" lengthAdjust="spacingAndGlyphs">weather/lib/</text></g>
+<g class="line" style="animation-delay: 7.10s"><text x="38.8" y="392" class="" textLength="16.8" lengthAdjust="spacingAndGlyphs">2.</text><text x="64.0" y="392" class="s1" textLength="126.0" lengthAdjust="spacingAndGlyphs">WEATHER_API_KEY</text></g>
+<g class="line" style="animation-delay: 7.14s"><text x="64.0" y="412" class="" textLength="319.2" lengthAdjust="spacingAndGlyphs">set in .env, missing from .env.example</text></g>
+<g class="line" style="animation-delay: 7.18s"><text x="64.0" y="432" class="s36" textLength="25.2" lengthAdjust="spacingAndGlyphs">fix</text><text x="106.0" y="432" class="" textLength="453.6" lengthAdjust="spacingAndGlyphs">add WEATHER_API_KEY= to .env.example, and set it in CI</text></g>
+<g class="line" style="animation-delay: 7.26s"><text x="22.0" y="472" class="s2" textLength="613.2" lengthAdjust="spacingAndGlyphs">Proof: the clone fails without them and passes with them (5 runs, 0.28s).</text></g>
+</svg>

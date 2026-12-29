@@ -1,0 +1,23 @@
+name: Another way to only work on one machine
+description: Suggest something that onlyhere should find
+labels: [new check]
+body:
+  - type: textarea
+    id: difference
+    attributes:
+      label: What did only your machine have?
+      placeholder: A file, a setting, a version, a program that was running …
+    validations:
+      required: true
+  - type: textarea
+    id: error
+    attributes:
+      label: What was the error everywhere else?
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: detect
+    attributes:
+      label: How could a program notice it?
+      description: Leave this empty if you do not know.

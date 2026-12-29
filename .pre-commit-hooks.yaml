@@ -1,0 +1,7 @@
+- id: onlyhere
+  name: onlyhere
+  description: Finds files, versions and settings that only exist on your machine
+  entry: onlyhere scan
+  language: python
+  pass_filenames: false
+  always_run: true

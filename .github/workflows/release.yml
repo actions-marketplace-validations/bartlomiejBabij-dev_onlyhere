@@ -1,0 +1,41 @@
+name: Release
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+jobs:
+  file:
+    name: Attach onlyhere.pyz
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - run: python3 scripts/build_pyz.py
+      - name: The version in the code has to match the tag
+        run: test "onlyhere ${GITHUB_REF_NAME#v}" = "$(python3 dist/onlyhere.pyz --version)"
+      - run: gh release upload "$GITHUB_REF_NAME" dist/onlyhere.pyz --clobber
+        env:
+          GH_TOKEN: ${{ github.token }}
+
+  # Off until you want it. On PyPI, add a trusted publisher for this workflow and the
+  # environment "pypi". Then set the repository variable PUBLISH_TO_PYPI to true.
+  pypi:
+    name: Publish to PyPI
+    if: vars.PUBLISH_TO_PYPI == 'true'
+    needs: file
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment: pypi
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v7
+      - run: pipx run build
+      - uses: pypa/gh-action-pypi-publish@release/v1

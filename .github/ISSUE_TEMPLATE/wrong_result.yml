@@ -1,0 +1,27 @@
+name: Wrong or missing result
+description: It blamed the wrong thing, reported something that is fine, or missed something
+labels: [bug]
+body:
+  - type: textarea
+    id: output
+    attributes:
+      label: What did onlyhere print?
+      description: Please check it for anything private before you paste it.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What should it have said?
+      placeholder: "The finding is fine because …, or: the real reason was …"
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Versions
+      description: The output of `onlyhere --version`, your operating system and Python version
+      placeholder: onlyhere 0.1.0, macOS 26, Python 3.14
+    validations:
+      required: true
