@@ -3,9 +3,18 @@ name: Release
 on:
   release:
     types: [published]
+  # For a release that has no file: Actions, Release, Run workflow.
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Tag of the release, for example v0.1.1
+        required: true
 
 permissions:
   contents: read
+
+env:
+  TAG: ${{ inputs.tag || github.ref_name }}
 
 jobs:
   file:
@@ -16,10 +25,12 @@ jobs:
       contents: write
     steps:
       - uses: actions/checkout@v7
+        with:
+          ref: ${{ env.TAG }}
+      # A release made on the website does not change the version in the code, so the tag decides.
+      - run: sed -i "s:^__version__ = .*:__version__ = \"${TAG#v}\":" src/onlyhere/__init__.py
       - run: python3 scripts/build_pyz.py
-      - name: The version in the code has to match the tag
-        run: test "onlyhere ${GITHUB_REF_NAME#v}" = "$(python3 dist/onlyhere.pyz --version)"
-      - run: gh release upload "$GITHUB_REF_NAME" dist/onlyhere.pyz --clobber
+      - run: gh release upload "$TAG" dist/onlyhere.pyz --clobber
         env:
           GH_TOKEN: ${{ github.token }}
 
@@ -37,5 +48,8 @@ jobs:
       id-token: write
     steps:
       - uses: actions/checkout@v7
+        with:
+          ref: ${{ env.TAG }}
+      - run: sed -i "s:^__version__ = .*:__version__ = \"${TAG#v}\":" src/onlyhere/__init__.py
       - run: pipx run build
       - uses: pypa/gh-action-pypi-publish@release/v1

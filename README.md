@@ -181,7 +181,7 @@ exists:
 ```yaml
 repos:
   - repo: https://github.com/bartlomiejBabij-dev/onlyhere
-    rev: v0.1.0
+    rev: v0.1.1
     hooks:
       - id: onlyhere
 ```
@@ -191,7 +191,7 @@ On GitHub, the findings appear next to the lines of a pull request:
 ```yaml
 steps:
   - uses: actions/checkout@v7
-  - uses: bartlomiejBabij-dev/onlyhere@v0.1.0
+  - uses: bartlomiejBabij-dev/onlyhere@v0.1.1
 ```
 
 Does your project pass? Tell people:

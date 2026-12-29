@@ -2,6 +2,10 @@
 
 This project uses [semantic versioning](https://semver.org).
 
+## 0.1.1
+
+- The action is on the GitHub Marketplace, as "OnlyHere — Works on My Machine". The program is the same.
+
 ## 0.1.0
 
 The first release.
