@@ -43,6 +43,7 @@ class ProjectTest(unittest.TestCase):
             TMPDIR=str(self.temp),
             TEMP=str(self.temp),
             TMP=str(self.temp),
+            LOGNAME="tester",  # not the name of whoever runs the tests
             GIT_CONFIG_NOSYSTEM="1",
             PYTHONDONTWRITEBYTECODE="1",
         )

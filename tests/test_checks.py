@@ -333,6 +333,23 @@ class Places(ProjectTest):
             (finding,) = self.scan("home-path")
         self.assertTrue(finding.is_problem)
 
+    def test_home_directories_that_everyone_has(self):
+        self.commit({"setup.sh": "cp a.csv /home/vscode/data/a.csv\ncd /home/runner/work/shop\n"})
+        for name in ("vscode", "runner"):
+            with self.subTest(name), mock.patch.dict(os.environ, LOGNAME=name):
+                self.assertClean("home-path")
+
+    def test_ci_is_nobodys_machine(self):
+        self.commit(
+            {
+                "train.py": "data = '/Users/anna/data/train.csv'",
+                "run.sh": f"cd {self.root.as_posix()}/scripts\n",
+            }
+        )
+        with mock.patch.dict(os.environ, CI="true", LOGNAME="anna"):
+            (finding,) = self.scan("home-path")
+        self.assertFalse(finding.is_problem)
+
     def test_the_folder_of_this_repository(self):
         self.commit({"run.sh": f"cd {self.root.as_posix()}/scripts\n"})
         if self.root.as_posix() == str(self.root):
@@ -448,8 +465,9 @@ class Repository(ProjectTest):
     def test_paths_that_collide(self):
         # Straight into the index, because a disk that ignores case cannot hold both.
         blob = self.git("hash-object", "-w", "--stdin").strip()
+        allow = ("-c", "core.protectNTFS=false")  # on Windows, git would refuse the last one
         for path in ("docs/Guide.md", "docs/guide.md", "aux.txt"):
-            self.git("update-index", "--add", "--cacheinfo", f"100644,{blob},{path}")
+            self.git(*allow, "update-index", "--add", "--cacheinfo", f"100644,{blob},{path}")
         titles = [finding.title for finding in self.scan("path-collision")]
         self.assertEqual(
             [

@@ -23,12 +23,18 @@ _HOME = re.compile(
     r"(?<![\w.:/~@}$-])(?P<path>(?P<root>/Users/|/home/|[A-Za-z]:(?:\\{1,2}|/)Users(?:\\{1,2}|/))"
     r"(?P<name>[A-Za-z0-9._-]+)(?P<rest>(?:[\\/]+[\w.@+-]+)*))"
 )
+# Accounts that come with a CI service or a container image. Everyone who uses it has that home directory.
+_SHARED = re.compile(
+    r"runner|runneradmin|circleci|travis|jenkins|gitlab-runner|vsts|containeradministrator"
+    r"|vscode|codespace|gitpod|coder|node|jovyan",
+    re.IGNORECASE,
+)
 _NOBODY = re.compile(
     r"(your|my|some)?[-_.]?(user|users|username|name|me|you|yourname|yourusername|youruser|myuser|someone|somebody|home)"
     r"|foo|bar|baz|test|testuser|tester|alice|bob|carol|john|jane|johndoe|janedoe|jdoe|doe|joe|dev|developer|admin"
-    r"|public|shared|default|guest|app|appuser|node|runner|runneradmin|ubuntu|debian|centos|fedora|ec2-user|vagrant|pi"
-    r"|circleci|travis|jenkins|gitlab-runner|vscode|codespace|coder|gitpod|vsts|linuxbrew|builder|build|deploy|deployer"
-    r"|git|www|web|docker|container|steam|deck|postgres|jovyan|sandbox|nonroot|x+|example|vmagent|site|wwwroot|containeradministrator",
+    r"|public|shared|default|guest|app|appuser|ubuntu|debian|centos|fedora|ec2-user|vagrant|pi"
+    r"|linuxbrew|builder|build|deploy|deployer|git|www|web|docker|container|steam|deck|postgres|sandbox|nonroot"
+    rf"|x+|example|vmagent|site|wwwroot|{_SHARED.pattern}",
     re.IGNORECASE,
 )
 # A web page can live at /home/about, so /home/x/ only counts with something that looks like a file.
@@ -67,6 +73,7 @@ class _Place(NamedTuple):
 
 def home_path(repo: Repo) -> Iterator[Finding]:
     home, me = os.path.expanduser("~"), _user_name()
+    on_ci = bool(os.environ.get("CI"))  # which is nobody's machine
     grep = r"(/Users/|/home/|:[\\/]+Users[\\/]+)[A-Za-z0-9._-]+"
     seen: dict[str, list[_Place]] = {}
     for path, line, text in repo.grep(grep):
@@ -75,6 +82,7 @@ def home_path(repo: Repo) -> Iterator[Finding]:
         for match in _HOME.finditer(text):
             name = match["name"].rstrip(".")
             mine = name == me or match["path"].startswith(home + "/")
+            mine = mine and not on_ci and not _SHARED.fullmatch(name)
             if not mine and (
                 _NOBODY.fullmatch(name)
                 or is_foreign(path)
@@ -95,7 +103,8 @@ def home_path(repo: Repo) -> Iterator[Finding]:
             f"a path to {'your' if places[0].mine else 'a'} home directory",
             "build the path from the repository or from the home directory of whoever runs it",
         )
-    yield from _repo_path(repo, home)
+    if not on_ci:
+        yield from _repo_path(repo, home)
 
 
 def _in_code(places: list[_Place], what: str, fix: str) -> Finding:
